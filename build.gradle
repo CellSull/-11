@@ -1,0 +1,40 @@
+plugins {
+id 'com.android.application'
+id 'org.jetbrains.kotlin.android'
+}
+
+android {
+namespace 'com.svet.ochka'
+compileSdk 33
+
+defaultConfig {
+applicationId "com.svet.ochka"
+minSdk 24
+targetSdk 33
+versionCode 1
+versionName "1.0"
+}
+
+buildTypes {
+release {
+minifyEnabled false
+}
+}
+
+kotlinOptions {
+jvmTarget = '1.8'
+}
+}
+
+dependencies {
+// Базовые библиотеки Android (исправят Unresolved reference: appcompat)
+implementation 'androidx.appcompat:appcompat:1.6.1'
+implementation 'com.google.android.material:material:1.9.0'
+implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+// Библиотека для JSON (исправит Unresolved reference: gson)
+implementation 'com.google.code.gson:gson:2.10.1'
+
+// Стандартная библиотека Kotlin (исправит ошибки String/Int)
+implementation "org.jetbrains.kotlin:kotlin-stdlib:1.8.22"
+}
